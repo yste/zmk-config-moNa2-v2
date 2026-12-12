@@ -112,5 +112,7 @@
 &trackball_central_listener {
     status = "okay";
     device = <&trackball_central>;
-    input-processors = <&mouse_runtime_input_processor &scroll_runtime_input_processor>;
+    /* zip_xy_transform: センサー出力の上下左右反転を補正(ドライバ非依存) */
+    input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+                        &mouse_runtime_input_processor &scroll_runtime_input_processor>;
 };
